@@ -49,7 +49,7 @@ static void DailyNeedsMenu()
         {
             case 1: DailyCalorieOption(); break;
             case 2: DailyWaterOption(); break;
-            case 3: Console.WriteLine("TODO: Macro Split"); break;
+            case 3: MacroSplitOption(); break;
             case 0: Console.WriteLine("Returning to main menu..."); break;
         }
     } while (subChoice != 0);
@@ -101,6 +101,36 @@ static void DailyWaterOption()
     // Base 35 mL/kg + 350 mL per 30 minutes of exercise
     double liters = weightKg * 0.035 + (exerciseMin / 30.0) * 0.35;
     Console.WriteLine($"Recommended water intake: {liters:F2} L/day");
+}
+
+static void MacroSplitOption()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- Macro Split (Protein, Carbs, Fat) ---");
+    double calories = ReadDoubleInRange("Daily calories (500-8000): ", 500, 8000);
+
+    Console.WriteLine("Goal:");
+    Console.WriteLine("1) Fat loss (35% P / 35% C / 30% F)");
+    Console.WriteLine("2) Maintenance (25% P / 50% C / 25% F)");
+    Console.WriteLine("3) Muscle gain (30% P / 50% C / 20% F)");
+    int goal = ReadInt("Your choice: ", 1, 3);
+
+    double pPct, cPct, fPct;
+    switch (goal)
+    {
+        case 1: pPct = 0.35; cPct = 0.35; fPct = 0.30; break;
+        case 2: pPct = 0.25; cPct = 0.50; fPct = 0.25; break;
+        default: pPct = 0.30; cPct = 0.50; fPct = 0.20; break;
+    }
+
+    // Protein & carbs: 4 kcal/g; fat: 9 kcal/g
+    double proteinG = (calories * pPct) / 4.0;
+    double carbsG = (calories * cPct) / 4.0;
+    double fatG = (calories * fPct) / 9.0;
+
+    Console.WriteLine($"Protein: {proteinG:F1} g/day");
+    Console.WriteLine($"Carbs  : {carbsG:F1} g/day");
+    Console.WriteLine($"Fat    : {fatG:F1} g/day");
 }
 
 // ---------- Main Menu Sections (TODO) ----------
