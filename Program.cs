@@ -47,12 +47,60 @@ static void DailyNeedsMenu()
 
         switch (subChoice)
         {
-            case 1: Console.WriteLine("TODO: Daily Calorie Need (BMR)"); break;
-            case 2: Console.WriteLine("TODO: Daily Water Intake"); break;
+            case 1: DailyCalorieOption(); break;
+            case 2: DailyWaterOption(); break;
             case 3: Console.WriteLine("TODO: Macro Split"); break;
             case 0: Console.WriteLine("Returning to main menu..."); break;
         }
     } while (subChoice != 0);
+}
+
+static void DailyCalorieOption()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- Daily Calorie Need (Mifflin-St Jeor) ---");
+    int gender = ReadInt("Sex (1 = Male, 2 = Female): ", 1, 2);
+    double weightKg = ReadDoubleInRange("Weight (kg, 20-300): ", 20, 300);
+    double heightCm = ReadDoubleInRange("Height (cm, 50-250): ", 50, 250);
+    int age = ReadInt("Age (years, 10-120): ", 10, 120);
+
+    Console.WriteLine("Activity level:");
+    Console.WriteLine("1) Sedentary (little or no exercise)");
+    Console.WriteLine("2) Lightly active (1-3 days/week)");
+    Console.WriteLine("3) Moderately active (3-5 days/week)");
+    Console.WriteLine("4) Very active (6-7 days/week)");
+    int activity = ReadInt("Your choice: ", 1, 4);
+
+    double dailyCalories = CalculateDailyCalories(gender, weightKg, heightCm, age, activity);
+    Console.WriteLine($"Estimated daily calorie need: {dailyCalories:F0} kcal/day");
+}
+
+static double CalculateDailyCalories(int gender, double weightKg, double heightCm, int age, int activity)
+{
+    double bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (gender == 1 ? 5 : -161);
+    double multiplier;
+
+    switch (activity)
+    {
+        case 1: multiplier = 1.2; break;
+        case 2: multiplier = 1.375; break;
+        case 3: multiplier = 1.55; break;
+        default: multiplier = 1.725; break;
+    }
+
+    return bmr * multiplier;
+}
+
+static void DailyWaterOption()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- Daily Water Intake ---");
+    double weightKg = ReadDoubleInRange("Weight (kg, 20-300): ", 20, 300);
+    double exerciseMin = ReadDoubleInRange("Daily exercise (minutes, 0-600): ", 0, 600);
+
+    // Base 35 mL/kg + 350 mL per 30 minutes of exercise
+    double liters = weightKg * 0.035 + (exerciseMin / 30.0) * 0.35;
+    Console.WriteLine($"Recommended water intake: {liters:F2} L/day");
 }
 
 // ---------- Main Menu Sections (TODO) ----------
