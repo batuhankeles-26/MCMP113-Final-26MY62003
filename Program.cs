@@ -56,7 +56,33 @@ static void DailyNeedsMenu()
 }
 
 // ---------- Main Menu Sections (TODO) ----------
-static void CalculateBmiSection()   { Console.WriteLine("TODO: BMI Calculator"); }
+static void CalculateBmiSection()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- BMI Calculator ---");
+    double weightKg = ReadDoubleInRange("Weight (kg, 20-300): ", 20, 300);
+    double heightCm = ReadDoubleInRange("Height (cm, 50-250): ", 50, 250);
+
+    double bmi = CalculateBmi(weightKg, heightCm);
+    string category = GetBmiCategory(bmi);
+
+    Console.WriteLine($"Your BMI is: {bmi:F2} ({category})");
+}
+
+static double CalculateBmi(double weightKg, double heightCm)
+{
+    double heightM = heightCm / 100.0;
+    return weightKg / (heightM * heightM);
+}
+
+static string GetBmiCategory(double bmi)
+{
+    if (bmi < 18.5) return "Underweight";
+    else if (bmi < 25.0) return "Normal weight";
+    else if (bmi < 30.0) return "Overweight";
+    else return "Obese";
+}
+
 static void WeeklyStepTracker()     { Console.WriteLine("TODO: Weekly Step Tracker"); }
 static void WorkoutPaceCalculator() { Console.WriteLine("TODO: Workout Pace & Speed"); }
 static void TargetWeightEstimator() { Console.WriteLine("TODO: Target Weight Estimator"); }
@@ -74,5 +100,20 @@ static int ReadInt(string prompt, int min, int max)
             return value;
 
         Console.WriteLine($"Please enter a whole number from {min} to {max}.");
+    }
+}
+
+// Repeats until the user enters a decimal number between min and max.
+static double ReadDoubleInRange(string prompt, double min, double max)
+{
+    while (true)
+    {
+        Console.Write(prompt);
+        string text = Console.ReadLine();
+
+        if (double.TryParse(text, out double value) && value >= min && value <= max)
+            return value;
+
+        Console.WriteLine($"Please enter a number from {min} to {max}.");
     }
 }
