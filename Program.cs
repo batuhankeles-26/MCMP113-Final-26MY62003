@@ -236,7 +236,28 @@ static int CountGoalDays(int[] steps, int goal)
     return count;
 }
 
-static void WorkoutPaceCalculator() { Console.WriteLine("TODO: Workout Pace & Speed"); }
+static void WorkoutPaceCalculator()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- Workout Pace & Speed ---");
+    double distanceKm = ReadDoubleInRange("Distance (km, 0.1-200): ", 0.1, 200);
+    double minutes = ReadDoubleInRange("Duration (minutes, 1-1440): ", 1, 1440);
+
+    double speedKmh = CalculateSpeedKmh(distanceKm, minutes);
+    int totalPaceSeconds = (int)Math.Round((minutes * 60.0) / distanceKm);
+    int paceMin = totalPaceSeconds / 60;
+    int paceSec = totalPaceSeconds % 60;
+
+    Console.WriteLine($"Average speed: {speedKmh:F2} km/h");
+    Console.WriteLine($"Average pace : {paceMin}:{paceSec:D2} min/km");
+}
+
+static double CalculateSpeedKmh(double distanceKm, double minutes)
+{
+    double hours = minutes / 60.0;
+    return distanceKm / hours;
+}
+
 static void TargetWeightEstimator() { Console.WriteLine("TODO: Target Weight Estimator"); }
 
 // ---------- Input Helper ----------
