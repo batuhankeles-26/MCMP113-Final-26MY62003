@@ -161,7 +161,81 @@ static string GetBmiCategory(double bmi)
     else return "Obese";
 }
 
-static void WeeklyStepTracker()     { Console.WriteLine("TODO: Weekly Step Tracker"); }
+static void WeeklyStepTracker()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- Weekly Step Tracker ---");
+
+    string[] days = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+    int[] steps = new int[7];
+
+    for (int i = 0; i < steps.Length; i++)
+    {
+        steps[i] = ReadInt($"Steps for {days[i]} (0-100000): ", 0, 100000);
+    }
+
+    int goal = ReadInt("Daily step goal (1000-100000): ", 1000, 100000);
+
+    int total = CalculateTotalSteps(steps);
+    double average = CalculateAverageSteps(steps);
+    int maxIndex = FindMaxStepDay(steps);
+    int minIndex = FindMinStepDay(steps);
+    int goalDays = CountGoalDays(steps, goal);
+
+    Console.WriteLine();
+    Console.WriteLine($"Total steps  : {total}");
+    Console.WriteLine($"Average/day  : {average:F1}");
+    Console.WriteLine($"Highest day  : {days[maxIndex]} ({steps[maxIndex]} steps)");
+    Console.WriteLine($"Lowest day   : {days[minIndex]} ({steps[minIndex]} steps)");
+    Console.WriteLine($"Goal reached : {goalDays} / {steps.Length} days");
+}
+
+static int CalculateTotalSteps(int[] steps)
+{
+    int sum = 0;
+    for (int i = 0; i < steps.Length; i++)
+        sum += steps[i];
+    return sum;
+}
+
+static double CalculateAverageSteps(int[] steps)
+{
+    return (double)CalculateTotalSteps(steps) / steps.Length;
+}
+
+static int FindMaxStepDay(int[] steps)
+{
+    int bestIndex = 0;
+    for (int i = 1; i < steps.Length; i++)
+    {
+        if (steps[i] > steps[bestIndex])
+            bestIndex = i;
+    }
+    return bestIndex;
+}
+
+static int FindMinStepDay(int[] steps)
+{
+    int lowestIndex = 0;
+    for (int i = 1; i < steps.Length; i++)
+    {
+        if (steps[i] < steps[lowestIndex])
+            lowestIndex = i;
+    }
+    return lowestIndex;
+}
+
+static int CountGoalDays(int[] steps, int goal)
+{
+    int count = 0;
+    for (int i = 0; i < steps.Length; i++)
+    {
+        if (steps[i] >= goal)
+            count++;
+    }
+    return count;
+}
+
 static void WorkoutPaceCalculator() { Console.WriteLine("TODO: Workout Pace & Speed"); }
 static void TargetWeightEstimator() { Console.WriteLine("TODO: Target Weight Estimator"); }
 
