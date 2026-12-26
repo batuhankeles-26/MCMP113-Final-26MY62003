@@ -258,7 +258,32 @@ static double CalculateSpeedKmh(double distanceKm, double minutes)
     return distanceKm / hours;
 }
 
-static void TargetWeightEstimator() { Console.WriteLine("TODO: Target Weight Estimator"); }
+static void TargetWeightEstimator()
+{
+    Console.WriteLine();
+    Console.WriteLine("--- Target Weight Estimator ---");
+    double currentWeight = ReadDoubleInRange("Current weight (kg, 20-300): ", 20, 300);
+    double targetWeight = ReadDoubleInRange("Target weight (kg, 20-300): ", 20, 300);
+
+    if (Math.Abs(targetWeight - currentWeight) < 0.01)
+    {
+        Console.WriteLine("You are already at your target weight!");
+        return;
+    }
+
+    double weeklyRate = ReadDoubleInRange("Weekly change rate (kg/week, 0.1-2.0): ", 0.1, 2.0);
+    double weeks = EstimateWeeksToGoal(currentWeight, targetWeight, weeklyRate);
+    double diff = Math.Abs(targetWeight - currentWeight);
+    string direction = targetWeight < currentWeight ? "lose" : "gain";
+
+    Console.WriteLine($"Goal      : {direction} {diff:F1} kg");
+    Console.WriteLine($"Estimated : {weeks:F1} weeks (about {weeks / 4.33:F1} months)");
+}
+
+static double EstimateWeeksToGoal(double currentWeight, double targetWeight, double weeklyRate)
+{
+    return Math.Abs(targetWeight - currentWeight) / weeklyRate;
+}
 
 // ---------- Input Helper ----------
 // Repeats until the user enters a whole number between min and max.
